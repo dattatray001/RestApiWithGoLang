@@ -1,3 +1,5 @@
 init project
 
 go mod init github.com/dattatray001/student-api
+
+go get github.com/ilyakaznacheev/cleanenv
