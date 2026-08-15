@@ -2,4 +2,11 @@ init project
 
 go mod init github.com/dattatray001/student-api
 
+used this package to load the env
 go get github.com/ilyakaznacheev/cleanenv
+
+run the project 
+go run cmd/student-api/main.go -config config/local.yml
+
+health endpoint
+http://localhost:8082/health
