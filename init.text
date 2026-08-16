@@ -8,5 +8,8 @@ go get github.com/ilyakaznacheev/cleanenv
 run the project 
 go run cmd/student-api/main.go -config config/local.yml
 
+request validator
+go get github.com/go-playground/validator/v10
+
 health endpoint
 http://localhost:8082/health

@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/dattatray001/student-api/internal/config"
+	"github.com/dattatray001/student-api/internal/http/handlers/student"
 )
 
 func main() {
@@ -22,9 +23,8 @@ func main() {
 	// setup router
 	router := http.NewServeMux()
 
-	router.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("welcome to the student api"))
-	})
+	router.HandleFunc("GET /health", student.Health())
+	router.HandleFunc("POST /api/students", student.New())
 
 	// setup server
 
