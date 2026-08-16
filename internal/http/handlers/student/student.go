@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"net/http"
 
+	"github.com/dattatray001/student-api/internal/storage"
 	"github.com/dattatray001/student-api/internal/types"
 	"github.com/dattatray001/student-api/internal/utils/response"
 	"github.com/go-playground/validator/v10"
@@ -19,7 +20,7 @@ func Health() http.HandlerFunc {
 	}
 }
 
-func New() http.HandlerFunc {
+func New(Storage storage.Storage) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		slog.Info("creating a student")
 		var student types.Student
@@ -43,7 +44,19 @@ func New() http.HandlerFunc {
 			return
 		}
 
-		response.WriteJson(w, http.StatusCreated, map[string]string{"success": "student is created"})
+		lastId, err := Storage.CreateStudent(
+			student.Name,
+			student.Email,
+			student.Age,
+		)
 
+		slog.Info("user created successfully", slog.String("userId", fmt.Sprint(lastId)))
+
+		if err != nil {
+			response.WriteJson(w, http.StatusInternalServerError, err)
+			return
+		}
+
+		response.WriteJson(w, http.StatusCreated, map[string]int64{"id": lastId})
 	}
 }

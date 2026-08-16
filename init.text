@@ -11,5 +11,8 @@ go run cmd/student-api/main.go -config config/local.yml
 request validator
 go get github.com/go-playground/validator/v10
 
+get the driver
+go get modernc.org/sqlite
+
 health endpoint
 http://localhost:8082/health
