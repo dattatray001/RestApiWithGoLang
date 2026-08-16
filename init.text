@@ -1,18 +1,50 @@
-init project
+# Student API
 
+A lightweight REST API for managing student records using Go, SQLite, and a standard `net/http` router.
+
+---
+
+## 🚀 Getting Started
+
+### 📦 1. Installation & Dependencies
+Initialize the module and install the required Go packages:
+
+```bash
+# Initialize Go Module
 go mod init github.com/dattatray001/student-api
 
-used this package to load the env
+# Install configuration loader
 go get github.com/ilyakaznacheev/cleanenv
 
-run the project 
-go run cmd/student-api/main.go -config config/local.yml
-
-request validator
+# Install request validator
 go get github.com/go-playground/validator/v10
 
-get the driver
+# Install pure Go SQLite driver
 go get modernc.org/sqlite
+```
 
-health endpoint
-http://localhost:8082/health
+### 🏃 2. Run the Application
+Start the API server with the local configuration file:
+
+```bash
+go run cmd/student-api/main.go -config config/local.yml
+```
+
+---
+
+## 🛣️ API Endpoints
+
+All endpoints run on `http://localhost:8082`:
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| **GET** | `/health` | Verify if the API server is healthy and running |
+| **POST** | `/api/students` | Register/Create a new student record |
+| **GET** | `/api/students/{id}` | Fetch a specific student's details by ID |
+| **GET** | `/api/students` | Fetch a list of all registered students |
+
+---
+
+## 📬 Postman Collection
+Import the collection file below directly into Postman to test all endpoints:
+* **Collection File**: [student-api.postman_collection.json](file:///d:/student_api/student-api.postman_collection.json)
