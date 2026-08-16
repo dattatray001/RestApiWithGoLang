@@ -7,6 +7,7 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"strconv"
 
 	"github.com/dattatray001/student-api/internal/storage"
 	"github.com/dattatray001/student-api/internal/types"
@@ -20,7 +21,7 @@ func Health() http.HandlerFunc {
 	}
 }
 
-func New(Storage storage.Storage) http.HandlerFunc {
+func New(storage storage.Storage) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		slog.Info("creating a student")
 		var student types.Student
@@ -44,7 +45,7 @@ func New(Storage storage.Storage) http.HandlerFunc {
 			return
 		}
 
-		lastId, err := Storage.CreateStudent(
+		lastId, err := storage.CreateStudent(
 			student.Name,
 			student.Email,
 			student.Age,
@@ -58,5 +59,28 @@ func New(Storage storage.Storage) http.HandlerFunc {
 		}
 
 		response.WriteJson(w, http.StatusCreated, map[string]int64{"id": lastId})
+	}
+}
+
+func GetById(storage storage.Storage) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		id := r.PathValue("id")
+		slog.Info("getting a student", slog.String("id", id))
+
+		intId, err := strconv.ParseInt(id, 10, 64)
+		if err != nil {
+			response.WriteJson(w, http.StatusBadRequest, response.GeneralError(err))
+			return
+		}
+
+		student, err := storage.GetStudentById(intId)
+
+		if err != nil {
+			slog.Error("error getting user", slog.String("id", id))
+			response.WriteJson(w, http.StatusInternalServerError, response.GeneralError(err))
+			return
+		}
+
+		response.WriteJson(w, http.StatusOK, student)
 	}
 }
